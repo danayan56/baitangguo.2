@@ -120,9 +120,13 @@ let S={i:0,sc:{},fryCol:.3,burn:false};
 const add=k=>{S.a[k]=Math.min(12,S.a[k]+1);sfx('pop');const[x,y]=G(180,170);spawn(x,y,10,{a:-Math.PI/2,s:1.6,v:120,g:300,m:.7,c:{f:'#fffaf0',w:'#9fcbe6',o:'#f3d36b'}[k],r:3})};
 
 /* ===== 關卡設定（組員各自負責一關）===== */
+const COVER=new Image();COVER.src='img/baitangguo.jpg';
 const STAGES=[
 { n:'白糖粿製作體驗', h:'用手指親手做一個白糖粿，最後會依表現評分。', btn:'開始製作',
-  init(){}, draw(){g.font='90px serif';g.textAlign='center';g.fillText('🍡',W/2,230);say('依序完成 5 個步驟',300)}, done(){} },
+  init(){}, draw(){
+    if(COVER.complete&&COVER.naturalWidth){g.save();g.beginPath();g.roundRect(40,40,280,278,16);g.clip();g.drawImage(COVER,40,40,280,278);g.restore();g.strokeStyle='#d9cbb9';g.lineWidth=2;g.beginPath();g.roundRect(40,40,280,278,16);g.stroke()}
+    else{g.font='90px serif';g.textAlign='center';g.fillStyle='#000';g.fillText('🍡',W/2,200)}
+    say('依序完成 5 個步驟',365)}, done(){} },
 
 { n:'步驟一：準備材料', h:'每按一次加一勺。糯米粉和水要抓好比例，再加一點點植物油。', btn:'完成',
   ctrl:`<button onclick="add('f')">＋糯米粉</button><button onclick="add('w')">＋水</button><button onclick="add('o')">＋植物油</button>`,
