@@ -108,35 +108,35 @@ function fxMove(p){const n=performance.now();if(n-lastFx<70)return;lastFx=n;cons
 
 /* ===== 白糖粿小知識（請依你的資料再核對、修改）===== */
 const FACTS=[
- '白糖粿是台灣傳統的油炸甜點小吃，炸好後裹上糖粉食用。',
- '糯米粉做的麵糰特色是軟 Q 又黏牙，所以材料的水量和比例很關鍵。',
- '糯米沒有麩質，揉麵糰的目的是讓粉和水均勻、表面光滑，而不是像麵包那樣揉出筋性。',
- '搓成短胖條再扭轉，是為了讓粗細適中：太粗中心會比較晚熟，容易外焦內生。',
- '麵糰裡的水氣遇熱變成水蒸氣，把外層撐起來，所以炸的時候會膨脹。',
- '裹糖粉有白糖粉和花生糖粉兩種選擇，花生糖粉的香氣會更濃。'];
+ '白糖粿是台灣傳統的油炸甜點小吃，炸好後趁熱裹上糖粉食用。',
+ '水磨糯米粉的粉質較細；不同品牌吸水性不同，水要先留一點備用，邊揉邊補。',
+ '傳統做法會取約十分之一的米團煮熟當「粿母」，揉回生米團讓它更柔軟有彈性；揉好後要靜置 15～20 分鐘，炸時才不易爆開。',
+ '長條粗細要盡量一致，受熱才會均勻；常見的是像轉毛巾一樣扭成麻花狀。',
+ '油溫約 150～160°C 的中小火，入鍋後先別急著翻，等表面定型；起鍋前轉中大火逼油，外殼會更脆。',
+ '要趁熱裹粉。原味用細砂糖（糖粉遇熱容易融化反潮），古早味則是熟花生粉加糖。'];
 
 /* ===== 狀態 ===== */
 let S={i:0,sc:{},fryCol:.3,burn:false};
-const add=k=>{S.a[k]=Math.min(12,S.a[k]+1);sfx('pop');const[x,y]=G(180,170);spawn(x,y,10,{a:-Math.PI/2,s:1.6,v:120,g:300,m:.7,c:{f:'#fffaf0',w:'#9fcbe6',s:'#f7d9e0'}[k],r:3})};
+const add=k=>{S.a[k]=Math.min(12,S.a[k]+1);sfx('pop');const[x,y]=G(180,170);spawn(x,y,10,{a:-Math.PI/2,s:1.6,v:120,g:300,m:.7,c:{f:'#fffaf0',w:'#9fcbe6',o:'#f3d36b'}[k],r:3})};
 
 /* ===== 關卡設定（組員各自負責一關）===== */
 const STAGES=[
 { n:'白糖粿製作體驗', h:'用手指親手做一個白糖粿，最後會依表現評分。', btn:'開始製作',
   init(){}, draw(){g.font='90px serif';g.textAlign='center';g.fillText('🍡',W/2,230);say('依序完成 5 個步驟',300)}, done(){} },
 
-{ n:'步驟一：準備材料', h:'每按一次加一勺，憑感覺調出剛好的比例。', btn:'完成',
-  ctrl:`<button onclick="add('f')">＋糯米粉</button><button onclick="add('w')">＋水</button><button onclick="add('s')">＋糖</button>`,
-  init(){S.a={f:0,w:0,s:0}},
+{ n:'步驟一：準備材料', h:'每按一次加一勺。糯米粉和水要抓好比例，再加一點點植物油。', btn:'完成',
+  ctrl:`<button onclick="add('f')">＋糯米粉</button><button onclick="add('w')">＋水</button><button onclick="add('o')">＋植物油</button>`,
+  init(){S.a={f:0,w:0,o:0}},
   draw(){
     g.save();g.beginPath();g.arc(180,190,120,0,Math.PI);g.closePath();g.fillStyle='#eadfce';g.fill();g.clip();
-    let y=310;[['f','#fffaf0'],['w','#9fcbe6'],['s','#f7d9e0']].forEach(([k,c])=>{const h=S.a[k]*9;g.fillStyle=c;g.fillRect(50,y-h,260,h);y-=h});
+    let y=310;[['f','#fffaf0'],['w','#9fcbe6'],['o','#f3d36b']].forEach(([k,c])=>{const h=S.a[k]*9;g.fillStyle=c;g.fillRect(50,y-h,260,h);y-=h});
     g.restore();g.beginPath();g.arc(180,190,120,0,Math.PI);g.strokeStyle='#7a4f30';g.lineWidth=4;g.stroke();g.lineWidth=1;
-    say('米白＝糯米粉　藍＝水　粉＝糖');
+    say('米白＝糯米粉　藍＝水　黃＝油');
   },
   done(){
-    const {f,w,s}=S.a,t=f+w+s||1;
-    const err=Math.abs(f/t-.55)+Math.abs(w/t-.4)+Math.abs(s/t-.05);   // 標準比例 約 11:8:1（糯米粉:水:糖，請依資料修正）
-    S.sc.ratio=Math.round(cl(100-err*80,0,100));
+    const {f,w,o}=S.a,t=f+w||1;
+    const err=Math.abs(f/t-.588)*250+(o===0?15:o>2?(o-2)*10:0)+(f+w<10?20:0);   // 配方：糯米粉200g:水約140ml≈10:7，油約1小匙
+    S.sc.ratio=Math.round(cl(100-err,0,100));
   } },
 
 { n:'步驟二：揉麵糰', h:'用手指在麵糰上畫圈。揉太少不成團，揉太久會變硬。', btn:'完成',
@@ -160,7 +160,7 @@ const STAGES=[
   },
   done(){const k=S.k;S.sc.knead=Math.round(cl(100-Math.max(0,Math.abs(k.rot-8)-3)*7-Math.min(k.fast*.1,15),0,100))} },
 
-{ n:'步驟三：塑形', h:'取一小糰搓成短短胖胖的長條，再輕輕左右扭轉半圈。', btn:'完成',
+{ n:'步驟三：塑形', h:'搓成粗細一致的長條，再像轉毛巾一樣輕輕左右扭轉成麻花狀。', btn:'完成',
   init(){S.p={len:0,tw:0}},
   move(p,l){
     const s=S.p,dx=p.x-l.x,dy=p.y-l.y;
@@ -173,11 +173,11 @@ const STAGES=[
       const y=210-L+i/40*2*L,x=180+Math.sin(i*.16+s.tw*1.5)*Math.min(s.tw,3)*7;
       g.fillStyle=i%2?'#f1e6d0':'#e8d9bb';g.beginPath();g.ellipse(x,y,w/2,2*L/40+3,0,0,7);g.fill();
     }
-    say(s.len<.4?'上下搓揉，搓成短胖的長條':'左右輕輕扭轉半圈');
+    say(s.len<.4?'上下搓揉，搓成粗細一致的長條':'左右輕輕扭轉成麻花狀');
   },
   done(){const s=S.p;S.sc.shape=Math.round(cl(100-Math.max(0,Math.abs(s.len-.6)-.15)*100-Math.max(0,Math.abs(s.tw-1)-.5)*30,0,100))} },
 
-{ n:'步驟四：油炸', h:'用滑桿調油溫：中溫讓它慢慢膨脹，最後轉大火炸到金黃。點麵糰可翻面，完成後按「撈起」。', btn:'撈起',
+{ n:'步驟四：油炸', h:'用滑桿調油溫：中小火讓它慢慢膨脹，起鍋前轉大火逼油炸到金黃。點麵糰可翻面，完成後按「撈起」。', btn:'撈起',
   ctrl:`油溫 <input type="range" id="heat" min="0" max="100" value="50">`,
   init(){S.f={s:[0,0],inn:0,puff:0,T:20,top:0,run:true}},
   down(p){if(p.x>70&&p.x<290&&p.y>190&&p.y<270){S.f.top=1-S.f.top;sfx('flip')}},
@@ -207,7 +207,7 @@ const STAGES=[
   } },
 
 { n:'步驟五：裹糖粉', h:'選擇粉的種類，再在麵糰上來回滑動，裹得越均勻越好。', btn:'完成',
-  ctrl:`<button onclick="S.pw='#fff'">白糖粉</button><button onclick="S.pw='#d9b27a'">花生糖粉</button>`,
+  ctrl:`<button onclick="S.pw='#fff'">細砂糖</button><button onclick="S.pw='#d9b27a'">花生糖粉</button>`,
   init(){S.g=new Map();S.pw='#fff'},
   move(p){
     for(const dx of[-10,0,10])for(const dy of[-10,0,10]){
@@ -303,8 +303,8 @@ const COMMENTS={
 const TITLES={"A+": "休學擺攤吧", "A": "有點東西", "B+": "有點料", "B": "蔡就多練", "C+": "還能吃", "C": "拉完了"};
 const IMGS={"A+": "img/Aplus.jpg", "A": "img/A.jpg", "B+": "img/Bplus.jpg", "B": "img/B.jpg", "C+": "img/Cplus.jpg", "C": "img/C.jpg"};
 const NAMES={ratio:'材料比例',knead:'揉製',shape:'塑形',fry:'火候',sugar:'糖粉'};
-const WHY={ratio:'粉、水、糖的比例沒抓準，口感會不對。',knead:'麵糰揉得不夠或揉過頭了。',
-  shape:'形狀不太對，白糖粿要搓成短胖條並輕扭半圈。',fry:'油溫沒掌握好，沒炸到膨脹金黃，或是外焦內生。',sugar:'糖粉沒有裹均勻。'};
+const WHY={ratio:'粉和水的比例沒抓準或忘了加油，米團會太乾裂或太黏手。',knead:'麵糰揉得不夠或揉過頭了。',
+  shape:'形狀不太對，白糖粿要搓成粗細一致的長條並扭成麻花狀。',fry:'油溫沒掌握好，沒炸到膨脹金黃，或是外焦內生。',sugar:'糖粉沒有裹均勻。'};
 function showResult(){
   $('game').hidden=true;$('res').hidden=false;$('bar').firstElementChild.style.width='100%';
   const ks=Object.keys(S.sc),total=Math.round(ks.reduce((a,k)=>a+S.sc[k],0)/ks.length);
